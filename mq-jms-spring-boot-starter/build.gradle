@@ -57,11 +57,13 @@ dependencies {
   testImplementation 'org.springframework.boot:spring-boot-starter-test:' + springBootVersion
   testImplementation 'org.mockito:mockito-core:' + mockitoVersion
 
-  // Setting up the dependencies needed for JUnit5 testing
+  // Setting up the dependencies needed for JUnit5 testing. Don't support Boot3 any more, so
+  // we won't pull in the runtime components, just enough to get it to compile
+  testImplementation 'org.junit.jupiter:junit-jupiter-api: ' + jUnitVersion
+
   if (springBootVersion.startsWith("4")) {
-    testImplementation 'org.junit.jupiter:junit-jupiter-api: ' + jUnitVersion
-    testRuntimeOnly    'org.junit.jupiter:junit-jupiter-engine:' + jUnitVersion
     testRuntimeOnly    'org.junit.platform:junit-platform-launcher:' + jUnitVersion
+    testRuntimeOnly    'org.junit.jupiter:junit-jupiter-engine:' + jUnitVersion
   }
 }
 
