@@ -1,6 +1,9 @@
 # Changelog
 Newest updates are at the top of this file
 
+## 4.2.1 (2026-12-18)
+- Update Spring dependencies
+
 ## 4.1.2 (2026-10-23)
 - Update to MQ 10.0.1.0
 - Update Spring dependencies

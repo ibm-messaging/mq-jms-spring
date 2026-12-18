@@ -1,0 +1,203 @@
+# Sample application.yml showing every ibm.mq property managed by the MQ JMS Spring Boot starter,
+# followed by the spring.jms properties.
+#
+# Each property is set to its default value. Where the starter has no default (the
+# value is unset) string properties are set to null and integer properties to 0. Replace
+# them with a real value, or remove the line, before use.
+#
+# Note: several properties are mutually exclusive or only meaningful in some scenarios
+# (for example channel/connName versus ccdtUrl).
+# Remove those that do not apply to your environment rather than using this file as-is.
+
+ibm:
+  mq:
+    queueManager: QM1
+    channel: DEV.ADMIN.SVRCONN
+    connName: localhost(1414)
+    clientId: null
+    applicationName: null
+    user: ""
+    password: ""
+    token: ""
+
+    userAuthenticationMQCSP: true
+
+    # TLS
+    sslCipherSuite: null
+    sslPeerName: null
+    useIBMCipherMappings: true
+    outboundSNI: ""                 # HOSTNAME or CHANNEL
+    channelSharing: ""              # GLOBAL or CONNECTION
+    sslFIPSRequired: false
+    sslKeyResetCount: -1
+    sslCertificateValPolicy: ""     # NONE, ANY or HOSTNAMECN
+    sslBundle: null
+
+    # Reconnection
+    reconnect: ""                   # YES, NO, QMGR or DISABLED
+    reconnectTimeout: 1800          # seconds
+
+    # Client Channel Definition Table
+    ccdtUrl: null
+    ccdtSslBundle: null
+    ccdtHttpsCertValPolicy: ""      # NONE, ANY or HOSTNAMECN
+
+    # Temporary destinations
+    tempQPrefix: null
+    tempTopicPrefix: null
+    tempModel: null
+
+    # Uniform cluster application balancing
+    balancingApplicationType: ""    # SIMPLE or REQREP (alias REQUESTREPLY)
+    balancingTimeout: ""            # DEFAULT, IMMEDIATE, NEVER or integer seconds
+    balancingOptions: ""            # IGNORE_TRANS or integer value
+    balancingInstanceMode: ""       # JVM
+
+    # Connection pooling (org.springframework.boot.jms.autoconfigure.JmsPoolConnectionFactoryProperties)
+    pool:
+      enabled: false
+      blockIfFull: true
+      blockIfFullTimeout: -1ms
+      idleTimeout: 30s
+      maxConnections: 1
+      maxSessionsPerConnection: 500
+      timeBetweenExpirationCheck: -1ms
+      useAnonymousProducers: true
+
+    # JNDI lookup of the ConnectionFactory
+    jndi:
+      providerContextFactory: null
+      providerUrl: null
+
+    # Deprecated: use Spring Boot SSL bundles (ibm.mq.sslBundle) instead
+    jks:
+      keyStore: null
+      trustStore: null
+      keyStorePassword: null
+      trustStorePassword: null
+      additionalProperties: {}
+
+    # MQ JMS client trace and logging
+    trace:
+      status: ""                    # ON or OFF
+      maxTraceBytes: ""
+      traceFileLimit: ""
+      traceFileCount: ""
+      parameterTrace: ""            # true or false
+      logFile: ""
+      traceFile: ""                 # may contain %PID%
+      ffdcSuppress: ""
+      ffdcSuppressProbeIDs: ""
+      ffdcPath: ""
+
+    # JWT authentication with a token server. If used, all properties must be set.
+    tokenServer:
+      endpoint: null
+      clientId: null
+      clientSecret: null
+      sslBundle: null
+      httpsCertValPolicy: null   # NONE, ANY or HOSTNAMECN
+
+# Spring Boot JMS properties (org.springframework.boot.jms.autoconfigure.JmsProperties, Spring Boot 4.1.2).
+# These apply to the JmsTemplate and listener containers, not to the MQ connection itself.
+# Duration values accept the Spring Boot format such as 1s, 500ms or PT1S. Properties with
+# no default are set to null (strings, booleans, enums) or 0 (integers and durations);
+# replace them with a real value, or remove the line, before use.
+spring:
+  jms:
+    pubSubDomain: false
+    jndiName: null
+    subscriptionDurable: false
+    clientId: null
+
+    cache:
+      enabled: true
+      consumers: false
+      producers: true
+      sessionCacheSize: 1
+
+    listener:
+      autoStartup: true
+      minConcurrency: 0
+      maxConcurrency: 0
+      receiveTimeout: 1s
+      maxMessagesPerTask: 0
+      session:
+        acknowledgeMode: auto       # auto, client or dupsok
+        transacted: null         # no fixed default: false with a JtaTransactionManager, otherwise true
+
+    template:
+      defaultDestination: null
+      deliveryDelay: 0
+      deliveryMode: null         # NON_PERSISTENT or PERSISTENT
+      priority: 0
+      timeToLive: 0
+      qosEnabled: null           # no fixed default: enabled if deliveryMode, priority or timeToLive is set
+      receiveTimeout: 0
+      session:
+        acknowledgeMode: auto       # auto, client or dupsok
+        transacted: false
+
+  # Spring Boot SSL bundle properties (org.springframework.boot.autoconfigure.ssl.SslProperties, Spring Boot 4.1.2).
+  # A bundle is referenced from ibm.mq.sslBundle, ibm.mq.ccdtSslBundle or ibm.mq.tokenServer.sslBundle
+  # by its name, which is the map key under spring.ssl.bundle.jks or spring.ssl.bundle.pem.
+  # "ibmmq" and "ibmmqpem" below are example names; any number of named bundles can be defined.
+  # Each bundle is either JKS (Java keystore/truststore files) or PEM (certificate and key files).
+  # Properties with no default are set to null; replace them with a real value, or remove the line, before use.
+  ssl:
+    bundle:
+      watch:
+        file:
+          quietPeriod: 10s          # wait after a file change before reloading bundles
+
+      # Java keystore (JKS/PKCS12) bundle
+      jks:
+        ibmmq:
+          keystore:
+            type: null              # for example JKS or PKCS12
+            provider: null
+            location: null         # for example file:/path/key.jks or classpath:key.jks
+            password: null
+          truststore:
+            type: null
+            provider: null
+            location: null
+            password: null
+          key:
+            alias: null
+            password: null
+          options:
+            # Comma-separated list of JSSE cipher suite names (not MQ CipherSpec names), for example
+            # TLS_AES_256_GCM_SHA384,TLS_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+            ciphers: null
+            # Comma-separated list of TLS protocol versions, for example TLSv1.3,TLSv1.2
+            enabledProtocols: null
+          protocol: TLS
+          reloadOnUpdate: false     # reload when the keystore/truststore files change
+
+      # PEM bundle (alternative to jks)
+      pem:
+        ibmmqpem:
+          keystore:
+            type: null
+            certificate: null       # file location or inline PEM content
+            privateKey: null        # file location or inline PEM content
+            privateKeyPassword: null
+            verifyKeys: false
+          truststore:
+            type: null
+            certificate: null
+            privateKey: null
+            privateKeyPassword: null
+            verifyKeys: false
+          key:
+            alias: null
+            password: null
+          options:
+            # Comma-separated list of JSSE cipher suite names (not MQ CipherSpec names), for example
+            # TLS_AES_256_GCM_SHA384,TLS_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+            ciphers: null
+            # Comma-separated list of TLS protocol versions, for example TLSv1.3,TLSv1.2
+            enabledProtocols: null
+          protocol: TLS
+          reloadOnUpdate: false
